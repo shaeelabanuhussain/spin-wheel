@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Spin Wheel — Toastmasters Topic Reveal</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Outfit:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="bg-glow" aria-hidden="true"></div>
+
+  <img src="bistec-logo.png" alt="Bistec Global" class="brand-logo brand-logo--left" />
+  <img src="hearts-academy-logo.png" alt="Bistec Hearts Academy" class="brand-logo brand-logo--right" />
+
+  <!-- ========== SETUP SCREEN ========== -->
+  <main id="setupScreen" class="stage">
+    <header class="intro">
+      <h1>Table Topics</h1>
+      <p class="tagline">Enter your topics below (2 to 8). They'll be hidden behind numbers on the wheel.</p>
+    </header>
+
+    <div class="topic-form" id="topicForm">
+      <div id="topicList" class="topic-list"></div>
+      <button type="button" id="addTopicBtn" class="add-btn">+ Add Topic</button>
+      <button type="button" id="startBtn" class="primary-btn" disabled>Start the Wheel</button>
+    </div>
+  </main>
+
+  <!-- ========== WHEEL SCREEN ========== -->
+  <main id="wheelScreen" class="stage" hidden>
+    <header class="intro">
+      <h1>Spin the Wheel</h1>
+      <p class="tagline">Pick a number — the topic appears when the wheel stops.</p>
+      <p class="topic-count" id="topicCount"></p>
+      <button type="button" id="restartSetupBtn" class="text-link-btn">Restart Setup — re-enter topics</button>
+    </header>
+
+    <div class="wheel-wrap" id="wheelWrap">
+      <div class="pointer" aria-hidden="true"></div>
+      <div class="wheel-ring">
+        <canvas id="wheel" width="420" height="420" role="img" aria-label="Spinning wheel"></canvas>
+      </div>
+      <button type="button" id="spinBtn" class="spin-btn">
+        <span class="spin-btn__label">Spin</span>
+      </button>
+    </div>
+
+    <section id="revealPanel" class="reveal-panel" aria-live="polite" aria-atomic="true" hidden>
+      <p class="reveal-panel__eyebrow">Topic</p>
+      <p class="reveal-panel__number"><span id="pickedNumber">—</span></p>
+      <h2 id="topicTitle" class="reveal-panel__topic">—</h2>
+      <div class="reveal-panel__actions">
+        <button type="button" id="acceptBtn" class="accept-btn">Accept Topic</button>
+        <button type="button" id="skipBtn" class="skip-btn">Skip — Spin Again</button>
+      </div>
+    </section>
+
+    <!-- Done state -->
+    <section id="donePanel" class="done-panel" hidden>
+      <p class="done-panel__emoji">&#127942;</p>
+      <h2>All topics done!</h2>
+      <p class="done-panel__sub">Every topic has been accepted.</p>
+      <button type="button" id="resetBtn" class="primary-btn">Restart Setup</button>
+    </section>
+
+    <button type="button" id="resetWheelBtn" class="edit-btn edit-btn--left" title="Reset wheel — restore all original topics (backup if the wheel gets stuck)">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M3 10a7 7 0 1 1 2.05 4.95" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round"/>
+        <path d="M3 14v-4h4" stroke="currentColor" stroke-width="1.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+    <button type="button" id="editTopicsBtn" class="edit-btn" title="Edit topics (hidden from viewers)">
+      <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+        <path d="M10 13a3 3 0 100-6 3 3 0 000 6z" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M17.4 10c-.2-.6-.5-1.2-.9-1.7l1-1.7-1.4-1.4-1.7 1c-.5-.4-1.1-.7-1.7-.9L12.4 3H10.6l-.3 2.3c-.6.2-1.2.5-1.7.9l-1.7-1-1.4 1.4 1 1.7c-.4.5-.7 1.1-.9 1.7L3 10.6v1.8l2.3.3c.2.6.5 1.2.9 1.7l-1 1.7 1.4 1.4 1.7-1c.5.4 1.1.7 1.7.9l.3 2.3h1.8l.3-2.3c.6-.2 1.2-.5 1.7-.9l1.7 1 1.4-1.4-1-1.7c.4-.5.7-1.1.9-1.7L20 11.4V9.6l-2.6.4z" stroke="currentColor" stroke-width="1.5" fill="none"/>
+      </svg>
+    </button>
+  </main>
+
+  <!-- ========== EDIT MODAL (masked fields) ========== -->
+  <div id="editModal" class="modal-overlay" hidden>
+    <div class="modal">
+      <div class="modal__header">
+        <h2>Edit Topics</h2>
+        <p class="modal__hint">Topics are masked so viewers can't read them.</p>
+      </div>
+      <div class="modal__body" id="editFields"></div>
+      <div class="modal__footer">
+        <button type="button" id="editCancel" class="secondary-btn">Cancel</button>
+        <button type="button" id="editSave" class="primary-btn">Save Changes</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
